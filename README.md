@@ -2,7 +2,7 @@
 
 个人年度记录网站：**游戏、番剧、电影、书籍、年度颁奖**。深色夜间图书馆风格，纯静态站点，由 GitHub Pages 托管。
 
-线上地址：https://skadidaodee.github.io/annual-records/
+线上地址：https://skadidaodee.github.io/Yorune/
 
 ## 网站内容
 
