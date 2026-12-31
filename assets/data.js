@@ -39,7 +39,24 @@ window.GAME_DATA = {
       "playtime_minutes": 298285,
       "last_played": "2026-12-05",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-730",
@@ -64,7 +81,24 @@ window.GAME_DATA = {
       "playtime_minutes": 169684,
       "last_played": "2026-12-31",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-578080",
@@ -89,7 +123,24 @@ window.GAME_DATA = {
       "playtime_minutes": 59545,
       "last_played": "2026-04-11",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-3678970",
@@ -114,7 +165,24 @@ window.GAME_DATA = {
       "playtime_minutes": 25067,
       "last_played": "2026-08-11",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1568590",
@@ -139,7 +207,24 @@ window.GAME_DATA = {
       "playtime_minutes": 9887,
       "last_played": "2026-01-01",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-2868840",
@@ -164,7 +249,24 @@ window.GAME_DATA = {
       "playtime_minutes": 5477,
       "last_played": "2026-04-28",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-303310",
@@ -189,7 +291,24 @@ window.GAME_DATA = {
       "playtime_minutes": 4136,
       "last_played": "2026-08-05",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-4115450",
@@ -214,7 +333,24 @@ window.GAME_DATA = {
       "playtime_minutes": 3953,
       "last_played": "2026-11-13",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-4348910",
@@ -239,7 +375,24 @@ window.GAME_DATA = {
       "playtime_minutes": 3891,
       "last_played": "2026-12-02",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1449690",
@@ -264,7 +417,24 @@ window.GAME_DATA = {
       "playtime_minutes": 3701,
       "last_played": "2026-08-25",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-3764200",
@@ -289,7 +459,24 @@ window.GAME_DATA = {
       "playtime_minutes": 2949,
       "last_played": "2026-03-09",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-250900",
@@ -314,7 +501,24 @@ window.GAME_DATA = {
       "playtime_minutes": 2393,
       "last_played": "2026-08-25",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-4111370",
@@ -339,7 +543,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1989,
       "last_played": "2026-08-16",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-418370",
@@ -350,7 +571,7 @@ window.GAME_DATA = {
       "cover": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/418370/header.jpg",
       "platform": "Steam",
       "status": "玩过",
-      "rating": null,
+      "rating": 8.5,
       "scores": {
         "gameplay": null,
         "story": null,
@@ -364,7 +585,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1887,
       "last_played": "2026-12-29",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": 8.5
+        },
+        "art": {
+          "score": 9
+        },
+        "music": {
+          "score": 8
+        },
+        "gameplay": {
+          "score": 8
+        },
+        "philosophy": {
+          "score": 9
+        }
+      }
     },
     {
       "id": "steam-3265700",
@@ -389,7 +627,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1616,
       "last_played": "2026-06-04",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1172470",
@@ -414,7 +669,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1479,
       "last_played": "2026-04-04",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1584090",
@@ -439,7 +711,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1443,
       "last_played": "2026-09-25",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-2333000",
@@ -464,7 +753,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1381,
       "last_played": "2026-12-12",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1862520",
@@ -489,7 +795,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1367,
       "last_played": "2026-04-18",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-4150720",
@@ -514,7 +837,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1135,
       "last_played": "2026-12-15",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-3562120",
@@ -539,7 +879,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1065,
       "last_played": "2026-05-16",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-2719030",
@@ -564,7 +921,24 @@ window.GAME_DATA = {
       "playtime_minutes": 1025,
       "last_played": "2026-02-27",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-2248180",
@@ -589,7 +963,24 @@ window.GAME_DATA = {
       "playtime_minutes": 893,
       "last_played": "2026-06-18",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-413150",
@@ -614,7 +1005,24 @@ window.GAME_DATA = {
       "playtime_minutes": 849,
       "last_played": "2026-05-12",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1222140",
@@ -639,7 +1047,24 @@ window.GAME_DATA = {
       "playtime_minutes": 684,
       "last_played": "2026-06-04",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-447530",
@@ -664,7 +1089,24 @@ window.GAME_DATA = {
       "playtime_minutes": 642,
       "last_played": "2026-05-07",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-3079280",
@@ -689,7 +1131,24 @@ window.GAME_DATA = {
       "playtime_minutes": 524,
       "last_played": "2026-08-12",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-4996610",
@@ -714,7 +1173,24 @@ window.GAME_DATA = {
       "playtime_minutes": 353,
       "last_played": "2026-12-06",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1196590",
@@ -739,7 +1215,24 @@ window.GAME_DATA = {
       "playtime_minutes": 254,
       "last_played": "2026-12-30",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-2060160",
@@ -764,7 +1257,24 @@ window.GAME_DATA = {
       "playtime_minutes": 230,
       "last_played": "2026-04-22",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-2233770",
@@ -789,7 +1299,24 @@ window.GAME_DATA = {
       "playtime_minutes": 219,
       "last_played": "2026-09-04",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1364780",
@@ -814,7 +1341,24 @@ window.GAME_DATA = {
       "playtime_minutes": 179,
       "last_played": "2026-07-18",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-2914150",
@@ -839,7 +1383,24 @@ window.GAME_DATA = {
       "playtime_minutes": 123,
       "last_played": "2026-12-29",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1693980",
@@ -864,7 +1425,24 @@ window.GAME_DATA = {
       "playtime_minutes": 67,
       "last_played": "2026-01-02",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-341800",
@@ -889,7 +1467,24 @@ window.GAME_DATA = {
       "playtime_minutes": 65,
       "last_played": "2026-05-19",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-4128580",
@@ -914,7 +1509,24 @@ window.GAME_DATA = {
       "playtime_minutes": 46,
       "last_played": "2026-04-21",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-2124490",
@@ -939,7 +1551,24 @@ window.GAME_DATA = {
       "playtime_minutes": 45,
       "last_played": "2026-12-18",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-892970",
@@ -964,7 +1593,24 @@ window.GAME_DATA = {
       "playtime_minutes": 41,
       "last_played": "2026-10-02",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-4355100",
@@ -989,7 +1635,24 @@ window.GAME_DATA = {
       "playtime_minutes": 34,
       "last_played": "2026-02-11",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1805320",
@@ -1014,7 +1677,24 @@ window.GAME_DATA = {
       "playtime_minutes": 33,
       "last_played": "2026-05-27",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-2749950",
@@ -1039,7 +1719,24 @@ window.GAME_DATA = {
       "playtime_minutes": 26,
       "last_played": "2026-07-19",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1539140",
@@ -1064,7 +1761,24 @@ window.GAME_DATA = {
       "playtime_minutes": 13,
       "last_played": "2026-05-12",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     },
     {
       "id": "steam-1465460",
@@ -1089,7 +1803,24 @@ window.GAME_DATA = {
       "playtime_minutes": 10,
       "last_played": "2026-12-07",
       "played_year": 2026,
-      "favorite": false
+      "favorite": false,
+      "scorecard": {
+        "narrative": {
+          "score": null
+        },
+        "art": {
+          "score": null
+        },
+        "music": {
+          "score": null
+        },
+        "gameplay": {
+          "score": null
+        },
+        "philosophy": {
+          "score": null
+        }
+      }
     }
   ]
 };
