@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HERMES · 游戏 · 番剧 · 电影 · 书籍</title>
-  <meta name="description" content="HERMES：玩过的游戏、看过的番剧和电影、读过的书，以及每年想颁给自己的小奖。">
-  <meta name="theme-color" content="#f4f0e6">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Skadi_Hermes · 游戏档案馆</title>
+  <meta name="description" content="Skadi_Hermes 游戏档案馆：馆藏游戏、游玩时长与笔记索引。">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="assets/favicon-s.svg?v=1" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body class="home-page">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="HERMES 首页">
+      <a class="brand" href="index.html" aria-label="Skadi_Hermes 首页">
         <span class="brand-seal" aria-hidden="true">S</span>
-        <span class="brand-text"><small>HERMES · SKADI'S VERSION</small></span>
+        <span class="brand-text"><small>Skadi_Hermes</small></span>
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html" class="active" aria-current="page">首页</a>
@@ -29,34 +29,33 @@
   </header>
 
   <main>
-    <section class="hero">
+    <section class="hero" aria-label="馆藏首页">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Personal Archive · 2026</p>
-          <h1>我所热爱的一切，<br><em>都封存在这里。</em></h1>
-          <p class="hero-lead">一座只收藏自己喜欢的东西的私人档案馆。<br>现在先放游戏，以后想加什么，再慢慢往里添。</p>
+          <p class="hero-ordo" aria-hidden="true"><span>ORDO · MMXXVI</span><span>INDEX · I</span></p>
+          <p class="eyebrow">Archive Index · 2026</p>
+          <h1>GAME ARCHIVE<br><em>游戏档案馆</em></h1>
+          <p class="hero-lead">收录栏目：游戏。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="games.html">进入游戏图书馆</a>
             <a class="btn btn-ghost" href="#collections">浏览全部栏目</a>
           </div>
         </div>
 
-        <aside class="library-card" aria-label="年度统计">
-          <div class="lc-top"><span>年度统计</span><span class="lc-year">2026</span></div>
+        <aside class="library-card" aria-label="馆藏游戏统计">
+          <div class="lc-top"><span>馆藏游戏统计</span><span class="lc-year">2026</span></div>
           <div class="lc-stats" id="home-stats">
             <div class="lc-stat"><span class="lc-num">43</span><span class="lc-label">部游戏</span></div>
-            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">部番剧</span></div>
-            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">部电影</span></div>
-            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">本书籍</span></div>
+            <div class="lc-stat"><span class="lc-num">10,145</span><span class="lc-label">小时游玩</span></div>
+            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">部已评分</span></div>
+            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">篇笔记</span></div>
           </div>
-          <div class="lc-divider"></div>
-          <div class="home-award-line">年度颁奖 <strong id="home-award-count">0</strong> 项 <a href="awards.html">查看 →</a></div>
-          <div class="lc-divider"></div>
-          <blockquote class="lc-quote">“把喜欢的东西，认真地记下来。”</blockquote>
+          <div class="lc-rule" aria-hidden="true"></div>
+          <p class="lc-latin" aria-hidden="true">EX LIBRIS · SKADI_HERMES</p>
           <div class="book-spines" aria-hidden="true">
             <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
-          <span class="lc-stamp" aria-hidden="true">HERMES ARCHIVE</span>
+          <span class="lc-stamp" aria-hidden="true">SKADI_HERMES</span>
         </aside>
       </div>
     </section>
@@ -75,35 +74,35 @@
             <span class="category-seal" aria-hidden="true">游</span>
             <span class="category-kicker">Game Library</span>
             <h3>游戏图书馆</h3>
-            <p>评分、五维雷达、标签与长篇笔记，可按评分排行。</p>
+            <p>评分、标签、短评、长篇笔记与评分排行。</p>
             <span class="category-count"><strong id="cat-games">43</strong> 部 · 进入 →</span>
           </a>
           <a class="category-card" href="anime.html">
             <span class="category-seal" aria-hidden="true">番</span>
             <span class="category-kicker">Anime</span>
             <h3>番剧</h3>
-            <p>看过的动画与剧集：评分、短评，以及每一部留下的笔记。</p>
+            <p>标题、原名、年份、评分、标签、短评与笔记。</p>
             <span class="category-count"><strong id="cat-anime">0</strong> 部 · 进入 →</span>
           </a>
           <a class="category-card" href="movies.html">
             <span class="category-seal" aria-hidden="true">影</span>
             <span class="category-kicker">Movies</span>
             <h3>电影</h3>
-            <p>看过的电影：封面、评分、标签和看完之后的感受。</p>
+            <p>标题、原名、导演、年份、评分、标签、短评与笔记。</p>
             <span class="category-count"><strong id="cat-movies">0</strong> 部 · 进入 →</span>
           </a>
           <a class="category-card" href="books.html">
             <span class="category-seal" aria-hidden="true">书</span>
             <span class="category-kicker">Books</span>
             <h3>书籍</h3>
-            <p>读过的书：作者、评分、短评，以及想留下来的句子。</p>
+            <p>标题、原名、作者、年份、评分、标签、短评与笔记。</p>
             <span class="category-count"><strong id="cat-books">0</strong> 本 · 进入 →</span>
           </a>
           <a class="category-card" href="awards.html">
             <span class="category-seal" aria-hidden="true">奖</span>
             <span class="category-kicker">Annual Awards</span>
             <h3>年度颁奖</h3>
-            <p>每年给自己喜欢的作品颁几个奖：年度游戏、年度番剧、年度电影……</p>
+            <p>年度奖项、获奖作品与获奖理由。</p>
             <span class="category-count"><strong id="cat-awards">0</strong> 项 · 进入 →</span>
           </a>
         </div>
@@ -114,10 +113,10 @@
       <div class="container">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">Recently Played</p>
-            <h2>最近打开的游戏</h2>
+            <p class="eyebrow">Collected Games</p>
+            <h2>已收录游戏</h2>
           </div>
-          <p class="section-desc">按最近游玩日期排列。<a href="games.html">查看全部游戏 →</a></p>
+          <p class="section-desc"><a href="games.html">查看全部游戏 →</a></p>
         </div>
         <div class="mini-grid" id="recent-games"></div>
       </div>
@@ -126,9 +125,9 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">HERMES · SKADI'S VERSION</span></div>
-      <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
-      <p class="footer-meta">数据来自 Steam 2026 游玩记录 · 更新于 <span class="js-updated">2026-12-31</span> · <a href="about.html">关于本站</a></p>
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">Skadi_Hermes</span></div>
+      <p class="footer-quote">“人生在世，头号观众不是别人，而是我们自己。所以人生不能懈怠。”<span class="footer-quote-src">——《魔法使之夜》苍崎青子</span></p>
+      <p class="footer-meta">更新于 <span class="js-updated">2026-12-31</span> · <a href="about.html">关于本站</a></p>
     </div>
   </footer>
 

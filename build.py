@@ -24,18 +24,18 @@ STUB = r'''<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>%%TITLE%% · 游戏图书馆</title>
+  <title>%%TITLE%% · 游戏图书馆 · Skadi_Hermes</title>
   <meta name="description" content="%%DESC%%">
-  <meta name="theme-color" content="#f4f0e6">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="../assets/favicon-s.svg?v=1" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="detail-page" data-game-id="%%ID%%">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../index.html" aria-label="HERMES 首页">
+      <a class="brand" href="../index.html" aria-label="Skadi_Hermes 首页">
         <span class="brand-seal" aria-hidden="true">S</span>
-        <span class="brand-text"><small>HERMES · SKADI'S VERSION</small></span>
+        <span class="brand-text"><small>Skadi_Hermes</small></span>
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a href="../index.html">首页</a>
@@ -81,7 +81,7 @@ STUB = r'''<!doctype html>
         <section class="paper-panel detail-review-panel">
           <div class="panel-head">
             <span class="panel-kicker">Review</span>
-            <h2>读完之后的感受</h2>
+            <h2>笔记</h2>
           </div>
           <p class="detail-summary" id="detail-summary"></p>
           <div class="prose" id="detail-review"></div>
@@ -95,7 +95,7 @@ STUB = r'''<!doctype html>
             </div>
             <div class="radar-wrap" id="radar-wrap"></div>
             <div class="subscore-list" id="detail-subscores"></div>
-            <p class="detail-note">评分与评论均为个人主观感受，会随重玩而更新。</p>
+            <p class="detail-note">评分与笔记随记录更新。</p>
           </section>
 
           <section class="paper-panel">
@@ -113,16 +113,16 @@ STUB = r'''<!doctype html>
 
     <div id="detail-missing" hidden class="empty-state" style="margin-top:24px">
       <div class="empty-mark" aria-hidden="true">〰</div>
-      <p>没有找到这部游戏。它可能已经被从馆藏里移走了。</p>
+      <p>没有找到这部游戏。</p>
       <p style="margin-top:14px"><a class="btn btn-primary btn-small" href="../index.html">回到馆藏目录</a></p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">HERMES · SKADI'S VERSION</span></div>
-      <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
-      <p class="footer-meta">数据来自 Steam 2026 游玩记录 · 更新于 <span class="js-updated">%%UPDATED%%</span> · <a href="../about.html">关于本站</a></p>
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">Skadi_Hermes</span></div>
+      <p class="footer-quote">“人生在世，头号观众不是别人，而是我们自己。所以人生不能懈怠。”<span class="footer-quote-src">——《魔法使之夜》苍崎青子</span></p>
+      <p class="footer-meta">更新于 <span class="js-updated">%%UPDATED%%</span> · <a href="../about.html">关于本站</a></p>
     </div>
   </footer>
 
@@ -138,17 +138,17 @@ NOT_FOUND = r'''<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>页面不存在 · 游戏图书馆</title>
-  <meta name="theme-color" content="#f4f0e6">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>页面不存在 · Skadi_Hermes</title>
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="assets/favicon-s.svg?v=1" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="HERMES 首页">
+      <a class="brand" href="index.html" aria-label="Skadi_Hermes 首页">
         <span class="brand-seal" aria-hidden="true">S</span>
-        <span class="brand-text"><small>HERMES · SKADI'S VERSION</small></span>
+        <span class="brand-text"><small>Skadi_Hermes</small></span>
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
@@ -168,8 +168,8 @@ NOT_FOUND = r'''<!doctype html>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">HERMES · SKADI'S VERSION</span></div>
-      <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">Skadi_Hermes</span></div>
+      <p class="footer-quote">“人生在世，头号观众不是别人，而是我们自己。所以人生不能懈怠。”<span class="footer-quote-src">——《魔法使之夜》苍崎青子</span></p>
     </div>
   </footer>
 </body>
@@ -181,18 +181,18 @@ MEDIA_STUB = r'''<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>%%TITLE%% · %%CATLABEL%% · HERMES</title>
+  <title>%%TITLE%% · %%CATLABEL%% · Skadi_Hermes</title>
   <meta name="description" content="%%DESC%%">
-  <meta name="theme-color" content="#f4f0e6">
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#0a0a0c">
+  <link rel="icon" href="../assets/favicon-s.svg?v=1" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="media-detail-page" data-category="%%CATEGORY%%" data-item-id="%%ITEMID%%">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../index.html" aria-label="HERMES 首页">
+      <a class="brand" href="../index.html" aria-label="Skadi_Hermes 首页">
         <span class="brand-seal" aria-hidden="true">S</span>
-        <span class="brand-text"><small>HERMES · SKADI'S VERSION</small></span>
+        <span class="brand-text"><small>Skadi_Hermes</small></span>
       </a>
       <nav class="site-nav" aria-label="主导航">
 %%NAV%%
@@ -232,7 +232,7 @@ MEDIA_STUB = r'''<!doctype html>
         <section class="paper-panel detail-review-panel">
           <div class="panel-head">
             <span class="panel-kicker">Review</span>
-            <h2>看完之后的感受</h2>
+            <h2>笔记</h2>
           </div>
           <p class="detail-summary" id="detail-summary"></p>
           <div class="prose" id="detail-review"></div>
@@ -252,16 +252,16 @@ MEDIA_STUB = r'''<!doctype html>
 
     <div id="detail-missing" hidden class="empty-state" style="margin-top:24px">
       <div class="empty-mark" aria-hidden="true">〰</div>
-      <p>没有找到这个条目。它可能已经被移走了。</p>
+      <p>没有找到这个条目。</p>
       <p style="margin-top:14px"><a class="btn btn-primary btn-small" href="../index.html">回到首页</a></p>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">HERMES · SKADI'S VERSION</span></div>
-      <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
-      <p class="footer-meta">数据来自我的个人记录 · 更新于 <span class="js-updated">%%UPDATED%%</span> · <a href="../about.html">关于本站</a></p>
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">Skadi_Hermes</span></div>
+      <p class="footer-quote">“人生在世，头号观众不是别人，而是我们自己。所以人生不能懈怠。”<span class="footer-quote-src">——《魔法使之夜》苍崎青子</span></p>
+      <p class="footer-meta">更新于 <span class="js-updated">%%UPDATED%%</span> · <a href="../about.html">关于本站</a></p>
     </div>
   </footer>
 
@@ -420,7 +420,7 @@ def main():
 
     # 统一动态游戏页：games/view.html?slug=xxx（新增游戏无需再生成独立 HTML）
     view_page = (STUB.replace("%%TITLE%%", "游戏笔记")
-                     .replace("%%DESC%%", "游戏笔记 · HERMES")
+                     .replace("%%DESC%%", "游戏笔记 · Skadi_Hermes")
                      .replace('data-game-id="%%ID%%"', 'data-view="game"')
                      .replace("%%UPDATED%%", html.escape(updated)))
     with open(os.path.join(GAMES_DIR, "view.html"), "w", encoding="utf-8", newline="\n") as f:
@@ -466,7 +466,7 @@ def main():
                 f.write(page)
         # 统一动态条目页：<cat>/view.html?slug=xxx（新增番剧/电影/书籍无需再生成独立 HTML）
         view_media = (MEDIA_STUB.replace("%%TITLE%%", label + "笔记")
-                                 .replace("%%DESC%%", label + "笔记 · HERMES")
+                                 .replace("%%DESC%%", label + "笔记 · Skadi_Hermes")
                                  .replace("%%ITEMID%%", "")
                                  .replace("%%CATEGORY%%", cat)
                                  .replace("%%CATLABEL%%", label)

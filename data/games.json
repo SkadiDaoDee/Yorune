@@ -1,12 +1,12 @@
 {
   "meta": {
     "title": "游戏图书馆",
-    "subtitle": "Skadi's Game Library",
+    "subtitle": "Skadi_Hermes · Game Library",
     "owner": "Skadi",
     "year": 2026,
     "source": "Steam 本地游玩记录",
     "generated": "2026-12-31",
-    "description": "一座只收藏自己玩过的游戏的私人图书馆。",
+    "description": "馆藏游戏与记录数据。",
     "sections": {
       "games": true,
       "anime": false,

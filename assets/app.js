@@ -65,16 +65,16 @@
     rings.forEach(function (ring) {
       var pts = [];
       for (var i = 0; i < n; i++) pts.push(pt(i, ring));
-      out += '<polygon points="' + poly(pts) + '" fill="none" stroke="#e2dbca" stroke-width="1"' + (ring === 10 ? ' stroke="#c9bfa8"' : '') + '/>';
+      out += '<polygon points="' + poly(pts) + '" fill="none" stroke="#332e24" stroke-width="1"' + (ring === 10 ? ' stroke="#5c4b2d"' : '') + '/>';
     });
     for (var i = 0; i < n; i++) {
       var p = pt(i, 10);
-      out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#d8cfba" stroke-width="1"/>';
+      out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#332e24" stroke-width="1"/>';
     }
     var dataPts = values.map(function (v, i) { return pt(i, Math.max(0, Math.min(10, Number(v) || 0))); });
-    out += '<polygon points="' + poly(dataPts) + '" fill="rgba(47,93,80,.20)" stroke="#2f5d50" stroke-width="2.2" stroke-linejoin="round"/>';
+    out += '<polygon points="' + poly(dataPts) + '" fill="rgba(199,167,106,.18)" stroke="#c7a76a" stroke-width="2.2" stroke-linejoin="round"/>';
     dataPts.forEach(function (p) {
-      out += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="#2f5d50" stroke="#fffdf7" stroke-width="1.5"/>';
+      out += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="#c7a76a" stroke="#0a0a0c" stroke-width="1.5"/>';
     });
     for (var j = 0; j < n; j++) {
       var lp = pt(j, 10);
@@ -82,7 +82,7 @@
       var tx = cx + dx * 1.155, ty = cy + dy * 1.13;
       var anchor = Math.abs(dx) < 4 ? 'middle' : (dx > 0 ? 'start' : 'end');
       if (Math.abs(dx) < 4) anchor = 'middle';
-      out += '<text x="' + tx.toFixed(1) + '" y="' + (ty + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="12.5" fill="#6f695c" font-family="sans-serif">' + escapeHtml(labels[j]) + '</text>';
+      out += '<text x="' + tx.toFixed(1) + '" y="' + (ty + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="12.5" fill="#b8ae96" font-family="sans-serif">' + escapeHtml(labels[j]) + '</text>';
     }
     out += '</svg>';
     return out;

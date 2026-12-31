@@ -1,4 +1,4 @@
-/* 年度记录 · 首页总览 */
+/* Skadi_Hermes · 首页总览 */
 (function () {
   'use strict';
   var GAME_DATA = window.GAME_DATA || { meta: {}, games: [] };
@@ -26,25 +26,33 @@
     return (Math.round(h * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' 小时';
   }
   function fmtYearMonth(d) { return d ? String(d).slice(0, 7).replace('-', '.') : ''; }
+  function hasRating(g) { return g && typeof g.rating === 'number' && !isNaN(g.rating) && g.rating > 0; }
+  function noteCount(list) {
+    return list.filter(function (g) { return (g.summary && g.summary.trim()) || (g.review && g.review.trim()); }).length;
+  }
+  function gameStats() {
+    var totalMin = games.reduce(function (s, g) { return s + (Number(g.playtime_minutes) || 0); }, 0);
+    var totalHours = Math.round(totalMin / 60);
+    var rated = games.filter(hasRating).length;
+    return [
+      { num: games.length.toLocaleString('en-US'), label: '部游戏' },
+      { num: totalHours.toLocaleString('en-US'), label: '小时游玩' },
+      { num: String(rated), label: '部已评分' },
+      { num: String(noteCount(games)), label: '篇笔记' }
+    ];
+  }
+  function renderGameStats(el) {
+    if (!el) return;
+    el.innerHTML = gameStats().map(function (s) {
+      return '<div class="lc-stat"><span class="lc-num">' + escapeHtml(s.num) + '</span><span class="lc-label">' + escapeHtml(s.label) + '</span></div>';
+    }).join('');
+  }
 
   function setText(sel, txt) { var el = $(sel); if (el) el.textContent = txt; }
 
-  // 年度统计卡
-  var statsEl = $('#home-stats');
-  if (statsEl) {
-    var allStats = [
-      { key: 'games', n: games.length, label: '部游戏' },
-      { key: 'anime', n: anime.length, label: '部番剧' },
-      { key: 'movies', n: movies.length, label: '部电影' },
-      { key: 'books', n: books.length, label: '本书籍' }
-    ];
-    var stats = allStats.filter(function (s) { return SEC[s.key]; });
-    statsEl.innerHTML = stats.map(function (s) {
-      return '<div class="lc-stat"><span class="lc-num">' + s.n.toLocaleString('en-US') + '</span><span class="lc-label">' + s.label + '</span></div>';
-    }).join('');
-    if (stats.length === 1) statsEl.classList.add('is-single');
-  }
-  setText('#home-award-count', String(awards.length));
+  // 馆藏游戏统计卡（首页 / 关于页共用）
+  renderGameStats($('#home-stats'));
+  renderGameStats($('#about-stats'));
   setText('#cat-games', String(games.length));
   setText('#cat-anime', String(anime.length));
   setText('#cat-movies', String(movies.length));
@@ -52,19 +60,13 @@
   setText('#cat-awards', String(awards.length));
 
   // 按栏目开关调整首页文案与模块
-  var awardLine = $('.home-award-line');
-  if (awardLine && !SEC.awards) {
-    var awardDivider = awardLine.previousElementSibling;
-    if (awardDivider && awardDivider.classList.contains('lc-divider')) awardDivider.hidden = true;
-    awardLine.hidden = true;
-  }
   var recentSection = $('.recent-games');
   if (recentSection && !SEC.games) recentSection.hidden = true;
 
   var visibleNames = ['games', 'anime', 'movies', 'books', 'awards'].filter(function (k) { return SEC[k]; }).map(function (k) { return LABELS[k]; });
   var leadEl = $('.hero-copy .hero-lead');
   if (leadEl) {
-    leadEl.innerHTML = '一座只收藏自己喜欢的东西的私人档案馆。<br>现在收录：' + visibleNames.join('、') + '。';
+    leadEl.textContent = visibleNames.length ? '收录栏目：' + visibleNames.join('、') + '。' : '暂无收录栏目。';
   }
   var gridEl = $('#category-grid');
   if (gridEl) {
@@ -76,7 +78,7 @@
     }
   }
 
-  // 最近打开的游戏
+  // 已收录游戏（取最近游玩的若干部作索引）
   var recentEl = $('#recent-games');
   if (recentEl) {
     var recent = games.slice().sort(function (a, b) {

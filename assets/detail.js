@@ -107,23 +107,23 @@
     rings.forEach(function (ring) {
       var pts = [];
       for (var i = 0; i < n; i++) pts.push(pt(i, ring));
-      out += '<polygon points="' + poly(pts) + '" fill="none" stroke="#33372d" stroke-width="1"' + (ring === 10 ? ' stroke="#4c5343"' : '') + '/>';
+      out += '<polygon points="' + poly(pts) + '" fill="none" stroke="#332e24" stroke-width="1"' + (ring === 10 ? ' stroke="#5c4b2d"' : '') + '/>';
     });
     for (var i = 0; i < n; i++) {
       var p = pt(i, 10);
-      out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#3a3f33" stroke-width="1"/>';
+      out += '<line x1="' + cx + '" y1="' + cy + '" x2="' + p[0].toFixed(1) + '" y2="' + p[1].toFixed(1) + '" stroke="#332e24" stroke-width="1"/>';
     }
     var dataPts = values.map(function (v, i) { return pt(i, Math.max(0, Math.min(10, Number(v) || 0))); });
-    out += '<polygon points="' + poly(dataPts) + '" fill="rgba(134,191,169,.22)" stroke="#86bfa9" stroke-width="2.2" stroke-linejoin="round"/>';
+    out += '<polygon points="' + poly(dataPts) + '" fill="rgba(199,167,106,.18)" stroke="#c7a76a" stroke-width="2.2" stroke-linejoin="round"/>';
     dataPts.forEach(function (p) {
-      out += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="#86bfa9" stroke="#1b1e18" stroke-width="1.5"/>';
+      out += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="#c7a76a" stroke="#0a0a0c" stroke-width="1.5"/>';
     });
     for (var j = 0; j < n; j++) {
       var lp = pt(j, 10);
       var dx = lp[0] - cx, dy = lp[1] - cy;
       var tx = cx + dx * 1.15, ty = cy + dy * 1.12;
       var anchor = Math.abs(dx) < 4 ? 'middle' : (dx > 0 ? 'start' : 'end');
-      out += '<text x="' + tx.toFixed(1) + '" y="' + (ty + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="12.5" fill="#b8af9a" font-family="sans-serif">' + escapeHtml(labels[j]) + '</text>';
+      out += '<text x="' + tx.toFixed(1) + '" y="' + (ty + 4).toFixed(1) + '" text-anchor="' + anchor + '" font-size="12.5" fill="#b8ae96" font-family="sans-serif">' + escapeHtml(labels[j]) + '</text>';
     }
     out += '</svg>';
     return out;
@@ -149,7 +149,7 @@
       return;
     }
 
-    document.title = game.title + ' · 游戏图书馆';
+    document.title = game.title + ' · 游戏图书馆 · Skadi_Hermes';
     var rated = hasRating(game);
 
     // breadcrumb
@@ -183,7 +183,7 @@
     if (scoreLabel) scoreLabel.textContent = rated ? ratingLabel(Number(game.rating)) : '尚未评分';
 
     var facts = [
-      ['个人评分', rated ? fmtRating(game.rating) + ' / 10' : '尚未评分'],
+      ['评分', rated ? fmtRating(game.rating) + ' / 10' : '尚未评分'],
       ['状态', game.status || '玩过'],
       ['平台', game.platform || 'Steam'],
       ['累计游玩', fmtPlaytime(game.playtime_minutes)],
@@ -196,12 +196,12 @@
     var sumEl = $('#detail-summary');
     if (sumEl) {
       if (game.summary && game.summary.trim()) { sumEl.classList.remove('is-empty'); sumEl.textContent = game.summary.trim(); }
-      else { sumEl.classList.add('is-empty'); sumEl.textContent = '还没有留下一句话短评。'; }
+      else { sumEl.classList.add('is-empty'); sumEl.textContent = '暂无短评。'; }
     }
     var reviewEl = $('#detail-review');
     if (reviewEl) {
       if (game.review && game.review.trim()) reviewEl.innerHTML = renderMarkdown(game.review);
-      else reviewEl.innerHTML = '<p class="placeholder">这篇笔记还是空白。也许某天会回来把它补上。</p>';
+      else reviewEl.innerHTML = '<p class="placeholder">暂无笔记。</p>';
     }
 
     // radar + subscores
@@ -230,7 +230,6 @@
       ['馆藏编号', game.id || '—'],
       ['Steam AppID', game.appid != null ? String(game.appid) : '—'],
       ['入馆年份', String(game.played_year || 2026)],
-      ['数据来源', meta.source || 'Steam 本地游玩记录'],
       ['最近游玩', game.last_played || '—']
     ];
     var catEl = $('#detail-catalog');

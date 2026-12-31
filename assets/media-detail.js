@@ -1,4 +1,4 @@
-/* 年度记录 · 番剧 / 电影 / 书籍 独立笔记页 */
+/* Skadi_Hermes · 番剧 / 电影 / 书籍 独立笔记页 */
 (function () {
   'use strict';
   var EXTRA = window.EXTRA_DATA || {};
@@ -96,7 +96,7 @@
     return html;
   }
 
-  document.title = item.title + ' · ' + conf.name + ' · HERMES';
+  document.title = item.title + ' · ' + conf.name + ' · Skadi_Hermes';
   var crumb = $('#crumb-title');
   if (crumb) crumb.textContent = item.title;
   var cover = $('#detail-cover');
@@ -122,7 +122,7 @@
   if (item.director) facts.push(['导演', item.director]);
   if (item.studio) facts.push(['制作', item.studio]);
   if (item.episodes) facts.push(['集数', String(item.episodes)]);
-  facts.push(['个人评分', rated ? fmtRating(item.rating) + ' / 10 · ' + ratingLabel(Number(item.rating)) : '尚未评分']);
+  facts.push(['评分', rated ? fmtRating(item.rating) + ' / 10 · ' + ratingLabel(Number(item.rating)) : '尚未评分']);
   facts.push(['状态', item.status || (cat === 'books' ? '读过' : '看过')]);
   facts.push(['年份', item.year ? String(item.year) : '—']);
   facts.push(['类型', conf.name]);
@@ -132,12 +132,12 @@
   var sumEl = $('#detail-summary');
   if (sumEl) {
     if (item.summary && String(item.summary).trim()) { sumEl.classList.remove('is-empty'); sumEl.textContent = String(item.summary).trim(); }
-    else { sumEl.classList.add('is-empty'); sumEl.textContent = '还没有留下一句话短评。'; }
+    else { sumEl.classList.add('is-empty'); sumEl.textContent = '暂无短评。'; }
   }
   var reviewEl = $('#detail-review');
   if (reviewEl) {
     if (item.review && String(item.review).trim()) reviewEl.innerHTML = renderMarkdown(item.review);
-    else reviewEl.innerHTML = '<p class="placeholder">这篇笔记还是空白。也许某天会回来把它补上。</p>';
+    else reviewEl.innerHTML = '<p class="placeholder">暂无笔记。</p>';
   }
 
   var catalog = [

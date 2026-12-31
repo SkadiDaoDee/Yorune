@@ -1,4 +1,4 @@
-/* 年度记录 · 栏目显示开关（读取 data.js 里的 meta.sections） */
+/* Skadi_Hermes · 栏目显示开关（读取 data.js 里的 meta.sections） */
 (function () {
   'use strict';
   var SCRIPT = document.currentScript;
@@ -38,10 +38,6 @@
       var key = MAP[fileOf(a.getAttribute('href'))];
       if (key) a.hidden = !sec[key];
     });
-    Array.prototype.forEach.call(document.querySelectorAll('.footer-inner > p:not(.footer-meta)'), function (p) {
-      p.textContent = '只收藏自己喜欢的东西的私人档案馆。';
-    });
-
     if (!override) {
       var m = location.pathname.match(/\/(games|anime|movies|books|awards)(\.html|\/)/);
       if (m && !sec[m[1]]) {

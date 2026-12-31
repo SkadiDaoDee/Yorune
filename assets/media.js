@@ -1,4 +1,4 @@
-/* 年度记录 · 番剧 / 电影 / 书籍 栏目列表 */
+/* Skadi_Hermes · 番剧 / 电影 / 书籍 栏目列表 */
 (function () {
   'use strict';
 
@@ -85,7 +85,7 @@
       grid.innerHTML = '';
       if (countEl) countEl.innerHTML = '共 <strong>0</strong> ' + conf.unit + conf.name;
       if (emptyEl) emptyEl.hidden = false;
-      if (emptyText) emptyText.textContent = '这个书架还是空的，过段时间再来看看吧。';
+      if (emptyText) emptyText.textContent = '暂无收录内容。';
       return;
     }
     var list = sorted(filtered());
