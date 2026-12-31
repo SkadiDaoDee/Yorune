@@ -33,9 +33,9 @@ STUB = r'''<!doctype html>
 <body class="detail-page" data-game-id="%%ID%%">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../index.html" aria-label="年度记录 首页">
-        <span class="brand-seal" aria-hidden="true">藏</span>
-        <span class="brand-text"><strong>年度记录</strong><small>SKADI'S ANNUAL ARCHIVE</small></span>
+      <a class="brand" href="../index.html" aria-label="HERMES 首页">
+        <span class="brand-seal" aria-hidden="true">S</span>
+        <span class="brand-text"><small>HERMES · SKADI'S VERSION</small></span>
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a href="../index.html">首页</a>
@@ -120,7 +120,7 @@ STUB = r'''<!doctype html>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">藏</span><span>年度记录</span></div>
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">HERMES · SKADI'S VERSION</span></div>
       <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
       <p class="footer-meta">数据来自 Steam 2026 游玩记录 · 更新于 <span class="js-updated">%%UPDATED%%</span> · <a href="../about.html">关于本站</a></p>
     </div>
@@ -146,9 +146,9 @@ NOT_FOUND = r'''<!doctype html>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="index.html" aria-label="年度记录 首页">
-        <span class="brand-seal" aria-hidden="true">藏</span>
-        <span class="brand-text"><strong>年度记录</strong><small>SKADI'S ANNUAL ARCHIVE</small></span>
+      <a class="brand" href="index.html" aria-label="HERMES 首页">
+        <span class="brand-seal" aria-hidden="true">S</span>
+        <span class="brand-text"><small>HERMES · SKADI'S VERSION</small></span>
       </a>
       <nav class="site-nav" aria-label="主导航">
         <a href="index.html">首页</a>
@@ -168,7 +168,7 @@ NOT_FOUND = r'''<!doctype html>
   </main>
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">藏</span><span>年度记录</span></div>
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">HERMES · SKADI'S VERSION</span></div>
       <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
     </div>
   </footer>
@@ -181,7 +181,7 @@ MEDIA_STUB = r'''<!doctype html>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>%%TITLE%% · %%CATLABEL%% · 年度记录</title>
+  <title>%%TITLE%% · %%CATLABEL%% · HERMES</title>
   <meta name="description" content="%%DESC%%">
   <meta name="theme-color" content="#f4f0e6">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
@@ -190,9 +190,9 @@ MEDIA_STUB = r'''<!doctype html>
 <body class="media-detail-page" data-category="%%CATEGORY%%" data-item-id="%%ITEMID%%">
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="../index.html" aria-label="年度记录 首页">
-        <span class="brand-seal" aria-hidden="true">藏</span>
-        <span class="brand-text"><strong>年度记录</strong><small>SKADI'S ANNUAL ARCHIVE</small></span>
+      <a class="brand" href="../index.html" aria-label="HERMES 首页">
+        <span class="brand-seal" aria-hidden="true">S</span>
+        <span class="brand-text"><small>HERMES · SKADI'S VERSION</small></span>
       </a>
       <nav class="site-nav" aria-label="主导航">
 %%NAV%%
@@ -259,7 +259,7 @@ MEDIA_STUB = r'''<!doctype html>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">藏</span><span>年度记录</span></div>
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">S</span><span class="footer-brand-en">HERMES · SKADI'S VERSION</span></div>
       <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
       <p class="footer-meta">数据来自我的个人记录 · 更新于 <span class="js-updated">%%UPDATED%%</span> · <a href="../about.html">关于本站</a></p>
     </div>
@@ -420,7 +420,7 @@ def main():
 
     # 统一动态游戏页：games/view.html?slug=xxx（新增游戏无需再生成独立 HTML）
     view_page = (STUB.replace("%%TITLE%%", "游戏笔记")
-                     .replace("%%DESC%%", "游戏笔记 · 年度记录")
+                     .replace("%%DESC%%", "游戏笔记 · HERMES")
                      .replace('data-game-id="%%ID%%"', 'data-view="game"')
                      .replace("%%UPDATED%%", html.escape(updated)))
     with open(os.path.join(GAMES_DIR, "view.html"), "w", encoding="utf-8", newline="\n") as f:
@@ -466,7 +466,7 @@ def main():
                 f.write(page)
         # 统一动态条目页：<cat>/view.html?slug=xxx（新增番剧/电影/书籍无需再生成独立 HTML）
         view_media = (MEDIA_STUB.replace("%%TITLE%%", label + "笔记")
-                                 .replace("%%DESC%%", label + "笔记 · 年度记录")
+                                 .replace("%%DESC%%", label + "笔记 · HERMES")
                                  .replace("%%ITEMID%%", "")
                                  .replace("%%CATEGORY%%", cat)
                                  .replace("%%CATLABEL%%", label)

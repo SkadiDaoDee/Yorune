@@ -96,7 +96,7 @@
     return html;
   }
 
-  document.title = item.title + ' · ' + conf.name + ' · 年度记录';
+  document.title = item.title + ' · ' + conf.name + ' · HERMES';
   var crumb = $('#crumb-title');
   if (crumb) crumb.textContent = item.title;
   var cover = $('#detail-cover');

@@ -1,4 +1,4 @@
-# 年度记录 · Skadi's Annual Archive
+# HERMES · Skadi's Version
 
 个人年度记录网站：**游戏、番剧、电影、书籍、年度颁奖**。深色夜间图书馆风格，纯静态站点，由 GitHub Pages 托管。
 
