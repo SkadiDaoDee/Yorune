@@ -4,13 +4,7 @@
 
   var DATA = window.GAME_DATA || { meta: {}, games: [] };
   var GAMES = Array.isArray(DATA.games) ? DATA.games : [];
-  var DIMS = [
-    { key: 'gameplay', label: '玩法' },
-    { key: 'story', label: '剧情' },
-    { key: 'visual', label: '画面' },
-    { key: 'music', label: '音乐' },
-    { key: 'immersion', label: '沉浸' }
-  ];
+  var SCORE_MODEL = window.SKADI_SCORE || null;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function escapeHtml(value) {
@@ -19,7 +13,7 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function hasRating(g) { return g && typeof g.rating === 'number' && !isNaN(g.rating) && g.rating > 0; }
-  function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 10) / 10).toString() : '—'; }
+  function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 100) / 100).toString() : '—'; }
   function fmtPlaytime(min) {
     min = Number(min) || 0;
     if (min <= 0) return '0 分钟';
@@ -29,6 +23,7 @@
     return (Math.round(h * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' 小时';
   }
   function ratingLabel(r) {
+    if (SCORE_MODEL && SCORE_MODEL.tier) return SCORE_MODEL.tier(r);
     if (r >= 9.5) return '殿堂级';
     if (r >= 8.5) return '年度挚爱';
     if (r >= 7.5) return '非常推荐';
@@ -103,7 +98,7 @@
       return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
     }
     function poly(arr) { return arr.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
-    var out = '<svg viewBox="0 0 320 330" role="img" aria-label="五维评分雷达图">';
+    var out = '<svg viewBox="0 0 320 330" role="img" aria-label="八维评分雷达图">';
     rings.forEach(function (ring) {
       var pts = [];
       for (var i = 0; i < n; i++) pts.push(pt(i, ring));
@@ -150,7 +145,9 @@
     }
 
     document.title = game.title + ' · 游戏图书馆 · Skadi_Hermes';
-    var rated = hasRating(game);
+    var scoreResult = SCORE_MODEL ? SCORE_MODEL.compute(game.scorecard) : { dims: [], total: null, complete: false, filledCount: 0, requiredCount: 0 };
+    var totalScore = scoreResult.complete ? scoreResult.total : (hasRating(game) ? Number(game.rating) : null);
+    var rated = totalScore !== null && isFinite(totalScore) && totalScore > 0;
 
     // breadcrumb
     var crumb = $('#crumb-title');
@@ -178,12 +175,12 @@
     }
 
     var scoreEl = $('#detail-score');
-    if (scoreEl) scoreEl.textContent = rated ? fmtRating(game.rating) : '—';
+    if (scoreEl) scoreEl.textContent = rated ? fmtRating(totalScore) : '—';
     var scoreLabel = $('#detail-score-label');
-    if (scoreLabel) scoreLabel.textContent = rated ? ratingLabel(Number(game.rating)) : '尚未评分';
+    if (scoreLabel) scoreLabel.textContent = rated ? ratingLabel(totalScore) : '尚未评分';
 
     var facts = [
-      ['评分', rated ? fmtRating(game.rating) + ' / 10' : '尚未评分'],
+      ['总评', rated ? fmtRating(totalScore) + ' / 10 · ' + ratingLabel(totalScore) : '尚未评分'],
       ['状态', game.status || '玩过'],
       ['平台', game.platform || 'Steam'],
       ['累计游玩', fmtPlaytime(game.playtime_minutes)],
@@ -204,25 +201,32 @@
       else reviewEl.innerHTML = '<p class="placeholder">暂无笔记。</p>';
     }
 
-    // radar + subscores
-    var scoreMap = game.scores || {};
-    var values = DIMS.map(function (d) { return typeof scoreMap[d.key] === 'number' && scoreMap[d.key] > 0 ? scoreMap[d.key] : null; });
-    var allScored = values.every(function (v) { return v !== null; });
+    // detailed scorecard: eight dimensions, sub-scores, weighted total
     var radarWrap = $('#radar-wrap');
     if (radarWrap) {
-      if (allScored) radarWrap.innerHTML = renderRadar(values, DIMS.map(function (d) { return d.label; }));
-      else radarWrap.innerHTML = '<div class="radar-empty">还没有完整的五维评分。</div>';
+      if (scoreResult.complete) {
+        radarWrap.innerHTML = renderRadar(scoreResult.dims.map(function (d) { return d.score; }), scoreResult.dims.map(function (d) { return d.short; }));
+      } else {
+        radarWrap.innerHTML = '<div class="radar-empty">评分尚未完成（已填 ' + scoreResult.filledCount + ' / ' + scoreResult.requiredCount + ' 项）。</div>';
+      }
     }
     var subEl = $('#detail-subscores');
     if (subEl) {
-      subEl.innerHTML = DIMS.map(function (d, idx) {
-        var v = values[idx];
-        var pct = v === null ? 0 : Math.max(0, Math.min(100, v * 10));
-        return '<div class="subscore-row' + (v === null ? ' is-missing' : '') + '">' +
-          '<span class="sub-label">' + d.label + '</span>' +
-          '<span class="subscore-track"><span class="subscore-fill" style="width:' + pct.toFixed(0) + '%"></span></span>' +
-          '<span class="subscore-val">' + (v === null ? '—' : fmtRating(v)) + '</span>' +
-          '</div>';
+      subEl.innerHTML = scoreResult.dims.map(function (d) {
+        var missing = d.score === null;
+        var pct = missing ? 0 : Math.max(0, Math.min(100, d.score * 10));
+        var subsHtml = d.subs.length > 1 ? '<div class="sc-subs">' + d.subs.map(function (s) {
+          return '<span' + (s.value === null ? ' class="is-missing"' : '') + '>' + escapeHtml(s.label) + ' <b>' + (s.value === null ? '—' : Number(s.value).toFixed(1)) + '</b></span>';
+        }).join('') + '</div>' : '';
+        return '<div class="scorecard-row">' +
+          '<div class="sc-head">' +
+            '<span class="sc-label">' + escapeHtml(d.label) + '</span>' +
+            '<span class="sc-weight">权重 ' + Math.round(d.weight * 100) + '%</span>' +
+            '<span class="sc-val' + (missing ? ' is-missing' : '') + '">' + (missing ? '—' : d.score.toFixed(1)) + '</span>' +
+          '</div>' +
+          '<div class="sc-track"><span class="sc-fill" style="width:' + pct.toFixed(0) + '%"></span></div>' +
+          subsHtml +
+        '</div>';
       }).join('');
     }
 

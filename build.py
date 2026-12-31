@@ -69,6 +69,11 @@ STUB = r'''<!doctype html>
           <h1 id="detail-title">%%TITLE%%</h1>
           <p class="detail-alt" id="detail-alt"></p>
           <div class="tag-row" id="detail-tags"></div>
+          <div class="detail-rating" aria-label="总评">
+            <span class="detail-rating-num" id="detail-score">—</span>
+            <span class="detail-rating-max">/ 10</span>
+            <span class="detail-rating-label" id="detail-score-label">尚未评分</span>
+          </div>
           <dl class="detail-facts" id="detail-facts"></dl>
           <div class="detail-actions">
             <a class="btn btn-primary" href="../ranking.html">看评分榜</a>
@@ -95,7 +100,7 @@ STUB = r'''<!doctype html>
             </div>
             <div class="radar-wrap" id="radar-wrap"></div>
             <div class="subscore-list" id="detail-subscores"></div>
-            <p class="detail-note">评分与笔记随记录更新。</p>
+            <p class="detail-note">总分由八项评分按权重加权计算。</p>
           </section>
 
           <section class="paper-panel">
@@ -127,6 +132,7 @@ STUB = r'''<!doctype html>
   </footer>
 
   <script src="../assets/data.js"></script>
+  <script src="../assets/scoring.js"></script>
   <script src="../assets/site.js"></script>
   <script src="../assets/detail.js"></script>
 </body>

@@ -33,7 +33,7 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function hasRating(g) { return typeof g.rating === 'number' && !isNaN(g.rating) && g.rating > 0; }
-  function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 10) / 10).toString() : '—'; }
+  function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 100) / 100).toString() : '—'; }
   function ratingLabel(r) {
     if (r >= 9.5) return '殿堂级';
     if (r >= 8.5) return '年度挚爱';

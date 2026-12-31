@@ -18,7 +18,7 @@
   function fmtRating(r) {
     var n = Number(r);
     if (!isFinite(n)) return '—';
-    return (Math.round(n * 10) / 10).toString();
+    return (Math.round(n * 100) / 100).toString();
   }
   function fmtPlaytime(min) {
     min = Number(min) || 0;
