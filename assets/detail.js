@@ -13,7 +13,7 @@
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
   function hasRating(g) { return g && typeof g.rating === 'number' && !isNaN(g.rating) && g.rating > 0; }
-  function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 100) / 100).toString() : '—'; }
+  function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 100) / 100).toFixed(2) : '—'; }
   function fmtPlaytime(min) {
     min = Number(min) || 0;
     if (min <= 0) return '0 分钟';
@@ -98,7 +98,7 @@
       return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
     }
     function poly(arr) { return arr.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' '); }
-    var out = '<svg viewBox="0 0 320 330" role="img" aria-label="八维评分雷达图">';
+    var out = '<svg viewBox="0 0 320 330" role="img" aria-label="五项评分雷达图">';
     rings.forEach(function (ring) {
       var pts = [];
       for (var i = 0; i < n; i++) pts.push(pt(i, ring));
@@ -182,9 +182,7 @@
     var facts = [
       ['总评', rated ? fmtRating(totalScore) + ' / 10 · ' + ratingLabel(totalScore) : '尚未评分'],
       ['状态', game.status || '玩过'],
-      ['平台', game.platform || 'Steam'],
-      ['累计游玩', fmtPlaytime(game.playtime_minutes)],
-      ['最近游玩', game.last_played || '—']
+      ['平台', game.platform || 'Steam']
     ];
     var factsEl = $('#detail-facts');
     if (factsEl) factsEl.innerHTML = facts.map(function (f) { return '<div><dt>' + escapeHtml(f[0]) + '</dt><dd>' + escapeHtml(f[1]) + '</dd></div>'; }).join('');
@@ -221,7 +219,7 @@
         return '<div class="scorecard-row">' +
           '<div class="sc-head">' +
             '<span class="sc-label">' + escapeHtml(d.label) + '</span>' +
-            '<span class="sc-weight">权重 ' + Math.round(d.weight * 100) + '%</span>' +
+            '<span class="sc-weight">占总分 ' + Math.round(d.weight * 100) + '%</span>' +
             '<span class="sc-val' + (missing ? ' is-missing' : '') + '">' + (missing ? '—' : d.score.toFixed(1)) + '</span>' +
           '</div>' +
           '<div class="sc-track"><span class="sc-fill" style="width:' + pct.toFixed(0) + '%"></span></div>' +
@@ -233,8 +231,7 @@
     var catalog = [
       ['馆藏编号', game.id || '—'],
       ['Steam AppID', game.appid != null ? String(game.appid) : '—'],
-      ['入馆年份', String(game.played_year || 2026)],
-      ['最近游玩', game.last_played || '—']
+      ['入馆年份', String(game.played_year || 2026)]
     ];
     var catEl = $('#detail-catalog');
     if (catEl) catEl.innerHTML = catalog.map(function (f) { return '<div><dt>' + escapeHtml(f[0]) + '</dt><dd>' + escapeHtml(f[1]) + '</dd></div>'; }).join('');

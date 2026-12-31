@@ -26,18 +26,19 @@
     return (Math.round(h * 10) / 10).toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' 小时';
   }
   function fmtYearMonth(d) { return d ? String(d).slice(0, 7).replace('-', '.') : ''; }
+  function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 100) / 100).toFixed(2) : '—'; }
   function hasRating(g) { return g && typeof g.rating === 'number' && !isNaN(g.rating) && g.rating > 0; }
   function noteCount(list) {
     return list.filter(function (g) { return (g.summary && g.summary.trim()) || (g.review && g.review.trim()); }).length;
   }
   function gameStats() {
-    var totalMin = games.reduce(function (s, g) { return s + (Number(g.playtime_minutes) || 0); }, 0);
-    var totalHours = Math.round(totalMin / 60);
-    var rated = games.filter(hasRating).length;
+    var ratedGames = games.filter(hasRating);
+    var rated = ratedGames.length;
+    var avg = rated ? ratedGames.reduce(function (s, g) { return s + Number(g.rating); }, 0) / rated : null;
     return [
       { num: games.length.toLocaleString('en-US'), label: '部游戏' },
-      { num: totalHours.toLocaleString('en-US'), label: '小时游玩' },
       { num: String(rated), label: '部已评分' },
+      { num: avg !== null ? avg.toFixed(2) : '—', label: '平均分' },
       { num: String(noteCount(games)), label: '篇笔记' }
     ];
   }
@@ -78,7 +79,7 @@
     }
   }
 
-  // 已收录游戏（取最近游玩的若干部作索引）
+  // 已收录游戏（展示评分，不在公开页面显示时长 / 最近游玩时间）
   var recentEl = $('#recent-games');
   if (recentEl) {
     var recent = games.slice().sort(function (a, b) {
@@ -86,7 +87,7 @@
     }).slice(0, 6);
     recentEl.innerHTML = recent.map(function (g) {
       var initial = escapeHtml(String(g.title || '?').trim().slice(0, 1));
-      var meta = fmtYearMonth(g.last_played) + ' · ' + fmtPlaytime(g.playtime_minutes);
+      var meta = hasRating(g) ? '总评 ' + fmtRating(g.rating) : '待评分';
       return '<a class="mini-card" href="games/view.html?slug=' + encodeURIComponent(g.slug) + '">' +
         '<span class="mini-thumb"><span class="cover-fallback" aria-hidden="true">' + initial + '</span>' +
         '<img src="' + escapeHtml(g.cover || '') + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"></span>' +

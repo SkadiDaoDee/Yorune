@@ -1589,3 +1589,54 @@ body {
   .scorecard-total .total-hint { flex: 1 1 100%; margin-left: 0; }
   .scg-score { font-size: 18px; }
 }
+
+/* ---- game library cards: rating, five detailed scores, tags (no playtime/time) ---- */
+.card-scoreboard {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: auto;
+  padding-top: 11px;
+  border-top: 1px dashed var(--line);
+}
+.card-score-row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 8px;
+  min-height: 17px;
+}
+.card-score-row .cs-label {
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 11.5px;
+  letter-spacing: .04em;
+  white-space: nowrap;
+}
+.card-score-track {
+  display: block;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--bg-deep);
+  overflow: hidden;
+}
+.card-score-track > span {
+  display: block;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, rgba(199, 167, 106, .42), var(--accent));
+}
+.card-score-val {
+  color: var(--ink-soft);
+  font-family: var(--display-serif);
+  font-size: 12.5px;
+  line-height: 1.2;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.card-score-val.is-missing { color: var(--faint); }
+.game-card .card-tags { margin-top: 1px; }
+@media (max-width: 680px) {
+  .card-score-row { grid-template-columns: 48px minmax(0, 1fr) 32px; gap: 6px; }
+  .card-score-row .cs-label { font-size: 11px; }
+}

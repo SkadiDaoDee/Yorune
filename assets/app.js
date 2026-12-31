@@ -5,6 +5,7 @@
   var DATA = window.GAME_DATA || { meta: {}, games: [] };
   var META = DATA.meta || {};
   var GAMES = Array.isArray(DATA.games) ? DATA.games : [];
+  var SCORE_MODEL = window.SKADI_SCORE || null;
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -18,7 +19,7 @@
   function fmtRating(r) {
     var n = Number(r);
     if (!isFinite(n)) return '—';
-    return (Math.round(n * 100) / 100).toString();
+    return (Math.round(n * 100) / 100).toFixed(2);
   }
   function fmtPlaytime(min) {
     min = Number(min) || 0;
@@ -97,13 +98,13 @@
     // hero stats
     var statsEl = $('#hero-stats');
     if (statsEl) {
-      var totalMin = GAMES.reduce(function (s, g) { return s + (Number(g.playtime_minutes) || 0); }, 0);
-      var totalHours = Math.round(totalMin / 60);
-      var rated = GAMES.filter(hasRating).length;
+      var ratedGames = GAMES.filter(hasRating);
+      var rated = ratedGames.length;
+      var avg = rated ? ratedGames.reduce(function (s, g) { return s + Number(g.rating); }, 0) / rated : null;
       var stats = [
         { num: GAMES.length.toLocaleString('en-US'), label: '部游戏' },
-        { num: totalHours.toLocaleString('en-US'), label: '小时游玩' },
         { num: String(rated), label: '部已评分' },
+        { num: avg !== null ? avg.toFixed(2) : '—', label: '平均分' },
         { num: String(noteCount(GAMES)), label: '篇笔记' }
       ];
       statsEl.innerHTML = stats.map(function (s) {
@@ -174,23 +175,34 @@
     }
 
     function cardHtml(g) {
-      var rated = hasRating(g);
+      var scoreResult = SCORE_MODEL ? SCORE_MODEL.compute(g.scorecard) : null;
+      var total = (scoreResult && scoreResult.complete) ? scoreResult.total : g.rating;
+      var rated = typeof total === 'number' && isFinite(total) && total > 0;
       var tags = (g.tags || []).slice(0, 4);
       var initial = escapeHtml(String(g.title || '?').trim().slice(0, 1));
+      var scoreboard = scoreResult ? '<div class="card-scoreboard" aria-label="详细评分">' + scoreResult.dims.map(function (d) {
+        var missing = d.score === null;
+        var pct = missing ? 0 : Math.max(0, Math.min(100, d.score * 10));
+        return '<div class="card-score-row">' +
+          '<span class="cs-label">' + escapeHtml(d.label) + '</span>' +
+          '<span class="card-score-track"><span style="width:' + pct.toFixed(0) + '%"></span></span>' +
+          '<span class="card-score-val' + (missing ? ' is-missing' : '') + '">' + (missing ? '—' : Number(d.score).toFixed(1)) + '</span>' +
+        '</div>';
+      }).join('') + '</div>' : '';
       return '<article class="game-card">' +
         '<a class="game-card-link" href="games/view.html?slug=' + encodeURIComponent(g.slug) + '">' +
           '<div class="cover">' +
             '<span class="cover-fallback" aria-hidden="true">' + initial + '</span>' +
             '<img src="' + escapeHtml(g.cover || '') + '" alt="' + escapeHtml(g.title) + ' 封面" loading="lazy" onerror="this.style.display=\'none\'">' +
             (g.favorite ? '<span class="fav-badge" aria-label="收藏">★</span>' : '') +
-            '<span class="score-badge' + (rated ? '' : ' is-unrated') + '">' + (rated ? fmtRating(g.rating) : '待评') + '</span>' +
+            '<span class="score-badge' + (rated ? '' : ' is-unrated') + '">' + (rated ? fmtRating(total) : '待评') + '</span>' +
           '</div>' +
           '<div class="card-body">' +
             '<h3 class="card-title">' + escapeHtml(g.title) + '</h3>' +
             (g.alt_title ? '<p class="card-alt">' + escapeHtml(g.alt_title) + '</p>' : '') +
             (tags.length ? '<div class="card-tags">' + tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' : '') +
             (g.summary && g.summary.trim() ? '<p class="card-summary">' + escapeHtml(g.summary.trim()) + '</p>' : '') +
-            '<div class="card-meta"><span>' + escapeHtml(fmtPlaytime(g.playtime_minutes)) + '</span><span>' + escapeHtml(fmtYearMonth(g.last_played)) + '</span></div>' +
+            scoreboard +
           '</div>' +
         '</a>' +
       '</article>';
@@ -297,7 +309,7 @@
     if (!ranked.length) {
       listEl.innerHTML = '<div class="rank-empty">' +
         '<h3>评分榜还是空的</h3>' +
-        '<p>这 ' + GAMES.length + ' 部游戏都还没有打分。<br>给玩过的游戏写上分数后，它们就会在这里排出名次。</p>' +
+        '<p>这 ' + GAMES.length + ' 部游戏都还没有评分。<br>填写详细评分后，它们就会在这里排出名次。</p>' +
         '</div>';
     } else {
       listEl.innerHTML = ranked.map(function (g, i) {
@@ -337,7 +349,7 @@
             '<span class="mini-thumb"><span class="cover-fallback" aria-hidden="true">' + initial + '</span>' +
             '<img src="' + escapeHtml(g.cover || '') + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"></span>' +
             '<span class="mini-main"><span class="mini-title">' + escapeHtml(g.title) + '</span>' +
-            '<span class="mini-meta">' + escapeHtml(fmtPlaytime(g.playtime_minutes)) + ' · 待评分</span></span>' +
+            '<span class="mini-meta">待评分</span></span>' +
           '</a>';
         }).join('');
       }

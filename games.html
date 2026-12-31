@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>游戏图书馆 · Skadi_Hermes</title>
-  <meta name="description" content="馆藏游戏目录：可按评分、游玩时长、书名或标签检索。">
+  <meta name="description" content="馆藏游戏目录：可按评分、书名或标签检索。">
   <meta name="theme-color" content="#0a0a0c">
   <link rel="icon" href="assets/favicon-s.svg?v=1" type="image/svg+xml">
   <link rel="stylesheet" href="assets/style.css">
@@ -34,7 +34,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Game Library · 2026</p>
           <h1>GAME LIBRARY<br><em>游戏图书馆</em></h1>
-          <p class="hero-lead">馆藏游戏目录，可按评分、游玩时长、书名或标签检索。</p>
+          <p class="hero-lead">馆藏游戏目录，可按评分、书名或标签检索。</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#library">进入馆藏</a>
             <a class="btn btn-ghost" href="ranking.html">查看评分榜</a>
@@ -45,8 +45,8 @@
           <div class="lc-top"><span>馆藏游戏统计</span><span class="lc-year">2026</span></div>
           <div class="lc-stats" id="hero-stats">
             <div class="lc-stat"><span class="lc-num">43</span><span class="lc-label">部游戏</span></div>
-            <div class="lc-stat"><span class="lc-num">—</span><span class="lc-label">小时游玩</span></div>
             <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">部已评分</span></div>
+            <div class="lc-stat"><span class="lc-num">—</span><span class="lc-label">平均分</span></div>
             <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">篇笔记</span></div>
           </div>
           <div class="lc-rule" aria-hidden="true"></div>
@@ -96,8 +96,6 @@
                 <span>排序</span>
                 <select id="sort-select" aria-label="排序方式">
                   <option value="rating">评分优先</option>
-                  <option value="playtime">游玩时长</option>
-                  <option value="recent">最近游玩</option>
                   <option value="title">书名 A → Z</option>
                 </select>
               </label>
@@ -129,6 +127,7 @@
   </footer>
 
   <script src="assets/data.js"></script>
+  <script src="assets/scoring.js"></script>
   <script src="assets/site.js"></script>
   <script src="assets/app.js"></script>
 </body>

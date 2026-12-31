@@ -1,71 +1,35 @@
-/* Skadi_Hermes · 星GN 风格详细评分模型（公开详情页与私有模板共用）
- * 八项维度 + 子项 → 加权总分。所有输入 0–10，留空/0 视为未填。
- * 只有八项全部完成时才给出总分；总分写入游戏的 rating 字段。
+/* Skadi_Hermes · 游戏详细评分模型（公开详情页与私有模板共用）
+ * 主项目：叙事、美术、配乐、游戏性、游戏理念（五项，各 0–10）
+ * 总分 = 五项平均分，保留两位小数；五项全部填完才生成总分。
+ * 游戏时长 / 最近游玩时间只保留在数据里，不在公开页面展示。
  */
 (function (global) {
   'use strict';
 
   var DIMENSIONS = [
     {
-      key: 'production', label: '制作水准', short: '制作', weight: 0.15,
-      fields: [
-        { key: 'objective', label: '客观制作水准' },
-        { key: 'design', label: '设计巧思' }
-      ],
-      calc: function (v) { return v[0] * 0.4 + v[1] * 0.6; }
-    },
-    {
-      key: 'content', label: '内容饱满度', short: '内容', weight: 0.10,
-      fields: [
-        { key: 'volume', label: '客观体量' },
-        { key: 'quality', label: '内容质量系数' }
-      ],
-      calc: function (v) {
-        var effective = Math.min(v[0], v[0] * v[1] / 8.5);
-        var raw = effective * 0.4 + (v[0] * v[1] / 8.5) * 0.6;
-        return Math.min(raw, 10);
-      }
-    },
-    {
-      key: 'gameplay', label: '游戏性', short: '游戏性', weight: 0.25,
-      fields: [{ key: 'score', label: '游戏性' }],
+      key: 'narrative', label: '叙事', short: '叙事', weight: 0.2,
+      fields: [{ key: 'score', label: '叙事' }],
       calc: function (v) { return v[0]; }
     },
     {
-      key: 'story', label: '故事性', short: '故事', weight: 0.18,
-      fields: [
-        { key: 'script', label: '剧本内容' },
-        { key: 'narrative', label: '叙事' }
-      ],
-      calc: function (v) {
-        var raw = v[0] * 0.4 + (v[0] * v[1] / 8.5) * 0.6;
-        return Math.min(raw, 10);
-      }
-    },
-    {
-      key: 'immersion', label: '代入感/沉浸感', short: '沉浸', weight: 0.07,
-      fields: [
-        { key: 'identification', label: '代入感' },
-        { key: 'immersion', label: '沉浸感' }
-      ],
-      calc: function (v) { return Math.max(v[0], v[1]); }
-    },
-    {
-      key: 'art', label: '美术', short: '美术', weight: 0.10,
+      key: 'art', label: '美术', short: '美术', weight: 0.2,
       fields: [{ key: 'score', label: '美术' }],
       calc: function (v) { return v[0]; }
     },
     {
-      key: 'audiovisual', label: '视听', short: '视听', weight: 0.10,
-      fields: [
-        { key: 'music', label: '音乐' },
-        { key: 'presentation', label: '演出' }
-      ],
-      calc: function (v) { return v[0] * 0.6 + v[1] * 0.4; }
+      key: 'music', label: '配乐', short: '配乐', weight: 0.2,
+      fields: [{ key: 'score', label: '配乐' }],
+      calc: function (v) { return v[0]; }
     },
     {
-      key: 'love', label: '爱之力', short: '爱之力', weight: 0.05,
-      fields: [{ key: 'score', label: '爱之力' }],
+      key: 'gameplay', label: '游戏性', short: '游戏性', weight: 0.2,
+      fields: [{ key: 'score', label: '游戏性' }],
+      calc: function (v) { return v[0]; }
+    },
+    {
+      key: 'philosophy', label: '游戏理念', short: '理念', weight: 0.2,
+      fields: [{ key: 'score', label: '游戏理念' }],
       calc: function (v) { return v[0]; }
     }
   ];
@@ -105,7 +69,7 @@
     var dims = [];
     var filledCount = 0;
     var requiredCount = 0;
-    var weighted = 0;
+    var scoreSum = 0;
     var complete = true;
     DIMENSIONS.forEach(function (d) {
       var vals = d.fields.map(function (f) { return card[d.key][f.key]; });
@@ -115,7 +79,7 @@
       var allFilled = filled === vals.length;
       var score = allFilled ? round2(clamp(d.calc(vals))) : null;
       if (score === null) complete = false;
-      else weighted += score * d.weight;
+      else scoreSum += score;
       dims.push({
         key: d.key,
         label: d.label,
@@ -129,7 +93,7 @@
         })
       });
     });
-    var total = complete ? round2(clamp(weighted)) : null;
+    var total = complete ? round2(clamp(scoreSum / DIMENSIONS.length)) : null;
     return {
       dims: dims,
       total: total,
