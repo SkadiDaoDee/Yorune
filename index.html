@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>我的年度记录 · 游戏 · 番剧 · 电影 · 书籍</title>
+  <meta name="description" content="我的年度记录：玩过的游戏、看过的番剧和电影、读过的书，以及每年想颁给自己的小奖。">
+  <meta name="theme-color" content="#f4f0e6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="年度记录 首页">
+        <span class="brand-seal" aria-hidden="true">藏</span>
+        <span class="brand-text"><strong>年度记录</strong><small>SKADI'S ANNUAL ARCHIVE</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html" class="active" aria-current="page">首页</a>
+        <a href="games.html">游戏</a>
+        <a href="anime.html">番剧</a>
+        <a href="movies.html">电影</a>
+        <a href="books.html">书籍</a>
+        <a href="awards.html">年度颁奖</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Personal Archive · 2026</p>
+          <h1>我的年度记录，<br><em>都在这里。</em></h1>
+          <p class="hero-lead">一座只收藏自己喜欢的东西的私人档案馆。<br>现在先放游戏，以后想加什么，再慢慢往里添。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="games.html">进入游戏图书馆</a>
+            <a class="btn btn-ghost" href="#collections">浏览全部栏目</a>
+          </div>
+        </div>
+
+        <aside class="library-card" aria-label="年度统计">
+          <div class="lc-top"><span>年度统计</span><span class="lc-year">2026</span></div>
+          <div class="lc-stats" id="home-stats">
+            <div class="lc-stat"><span class="lc-num">43</span><span class="lc-label">部游戏</span></div>
+            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">部番剧</span></div>
+            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">部电影</span></div>
+            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">本书籍</span></div>
+          </div>
+          <div class="lc-divider"></div>
+          <div class="home-award-line">年度颁奖 <strong id="home-award-count">0</strong> 项 <a href="awards.html">查看 →</a></div>
+          <div class="lc-divider"></div>
+          <blockquote class="lc-quote">“把喜欢的东西，认真地记下来。”</blockquote>
+          <div class="book-spines" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="lc-stamp" aria-hidden="true">ANNUAL ARCHIVE</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="collections" id="collections">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The Collections</p>
+            <h2>馆藏栏目</h2>
+          </div>
+          <p class="section-desc">每个栏目都用同一套简洁的记录方式。现在先展示已经收录的栏目，以后有更多内容再慢慢补充。</p>
+        </div>
+
+        <div class="category-grid" id="category-grid">
+          <a class="category-card" href="games.html">
+            <span class="category-seal" aria-hidden="true">游</span>
+            <span class="category-kicker">Game Library</span>
+            <h3>游戏图书馆</h3>
+            <p>评分、五维雷达、标签与长篇笔记，可按评分排行。</p>
+            <span class="category-count"><strong id="cat-games">43</strong> 部 · 进入 →</span>
+          </a>
+          <a class="category-card" href="anime.html">
+            <span class="category-seal" aria-hidden="true">番</span>
+            <span class="category-kicker">Anime</span>
+            <h3>番剧</h3>
+            <p>看过的动画与剧集：评分、短评，以及每一部留下的笔记。</p>
+            <span class="category-count"><strong id="cat-anime">0</strong> 部 · 进入 →</span>
+          </a>
+          <a class="category-card" href="movies.html">
+            <span class="category-seal" aria-hidden="true">影</span>
+            <span class="category-kicker">Movies</span>
+            <h3>电影</h3>
+            <p>看过的电影：封面、评分、标签和看完之后的感受。</p>
+            <span class="category-count"><strong id="cat-movies">0</strong> 部 · 进入 →</span>
+          </a>
+          <a class="category-card" href="books.html">
+            <span class="category-seal" aria-hidden="true">书</span>
+            <span class="category-kicker">Books</span>
+            <h3>书籍</h3>
+            <p>读过的书：作者、评分、短评，以及想留下来的句子。</p>
+            <span class="category-count"><strong id="cat-books">0</strong> 本 · 进入 →</span>
+          </a>
+          <a class="category-card" href="awards.html">
+            <span class="category-seal" aria-hidden="true">奖</span>
+            <span class="category-kicker">Annual Awards</span>
+            <h3>年度颁奖</h3>
+            <p>每年给自己喜欢的作品颁几个奖：年度游戏、年度番剧、年度电影……</p>
+            <span class="category-count"><strong id="cat-awards">0</strong> 项 · 进入 →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="recent-games">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Recently Played</p>
+            <h2>最近打开的游戏</h2>
+          </div>
+          <p class="section-desc">按最近游玩日期排列。<a href="games.html">查看全部游戏 →</a></p>
+        </div>
+        <div class="mini-grid" id="recent-games"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">藏</span><span>年度记录</span></div>
+      <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
+      <p class="footer-meta">数据来自 Steam 2026 游玩记录 · 更新于 <span class="js-updated">2026-12-31</span> · <a href="about.html">关于本站</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/extra-data.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/home.js"></script>
+</body>
+</html>

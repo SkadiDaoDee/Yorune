@@ -1,0 +1,9 @@
+.preview/
+__pycache__/
+*.pyc
+
+# 仅自己使用、不进入公开仓库的模板与说明
+/editor.html
+/assets/editor.js
+/使用说明.md
+/validate.py

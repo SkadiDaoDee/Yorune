@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>游戏图书馆 · 年度记录</title>
+  <meta name="description" content="一座只收藏自己玩过的游戏的私人图书馆。43 部 Steam 游戏，评分、标签、短评与私人笔记。">
+  <meta name="theme-color" content="#f4f0e6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="home-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="年度记录 首页">
+        <span class="brand-seal" aria-hidden="true">藏</span>
+        <span class="brand-text"><strong>年度记录</strong><small>SKADI'S ANNUAL ARCHIVE</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="games.html" class="active" aria-current="page">游戏</a>
+        <a href="anime.html">番剧</a>
+        <a href="movies.html">电影</a>
+        <a href="books.html">书籍</a>
+        <a href="awards.html">年度颁奖</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Private Game Library · 2026</p>
+          <h1>我玩过的游戏，<br><em>都在这里。</em></h1>
+          <p class="hero-lead">一座只收藏自己玩过的游戏的私人图书馆。<br>每一部都有评分、标签，还有通关之后留下的私人笔记。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#library">进入馆藏</a>
+            <a class="btn btn-ghost" href="ranking.html">查看评分榜</a>
+          </div>
+        </div>
+
+        <aside class="library-card" aria-label="馆藏统计">
+          <div class="lc-top"><span>馆藏统计</span><span class="lc-year">2026</span></div>
+          <div class="lc-stats" id="hero-stats">
+            <div class="lc-stat"><span class="lc-num">43</span><span class="lc-label">部游戏</span></div>
+            <div class="lc-stat"><span class="lc-num">—</span><span class="lc-label">小时游玩</span></div>
+            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">部已评分</span></div>
+            <div class="lc-stat"><span class="lc-num">0</span><span class="lc-label">篇笔记</span></div>
+          </div>
+          <div class="lc-divider"></div>
+          <blockquote class="lc-quote">“游戏玩过之后，总该留下点什么。”</blockquote>
+          <div class="book-spines" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <span class="lc-stamp" aria-hidden="true">GAME LIBRARY</span>
+        </aside>
+      </div>
+    </section>
+
+    <section class="catalog" id="library">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">The Collection</p>
+            <h2>馆藏目录</h2>
+          </div>
+          <p class="section-desc">按书名、原名、标签或笔记检索。点击任意一张卡片，进入那款游戏的独立笔记页。</p>
+        </div>
+
+        <div class="catalog-layout">
+          <aside class="catalog-side" aria-label="筛选馆藏">
+            <div class="side-block">
+              <h3>平台</h3>
+              <div class="chip-list" id="platform-filters"></div>
+            </div>
+            <div class="side-block">
+              <h3>状态</h3>
+              <div class="chip-list" id="status-filters"></div>
+            </div>
+            <div class="side-block">
+              <h3>标签</h3>
+              <div class="chip-list" id="tag-filters"></div>
+            </div>
+            <button type="button" class="text-btn" id="clear-filters">清除全部筛选</button>
+            <p class="side-note">评分与标签会随着重玩而更新。</p>
+          </aside>
+
+          <div class="catalog-main">
+            <div class="toolbar">
+              <label class="search-box">
+                <span class="sr-only">搜索游戏</span>
+                <input id="search-input" type="search" placeholder="搜索书名、原名、标签……" autocomplete="off">
+              </label>
+              <label class="sort-box">
+                <span>排序</span>
+                <select id="sort-select" aria-label="排序方式">
+                  <option value="rating">评分优先</option>
+                  <option value="playtime">游玩时长</option>
+                  <option value="recent">最近游玩</option>
+                  <option value="title">书名 A → Z</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="result-line">
+              <p class="result-count" id="result-count" aria-live="polite"></p>
+              <div class="active-filters" id="active-filters"></div>
+            </div>
+
+            <div class="game-grid" id="game-grid"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+              <div class="empty-mark" aria-hidden="true">〰</div>
+              <p>没有找到符合条件的游戏。换个关键词，或者清除筛选试试。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">藏</span><span>年度记录</span></div>
+      <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
+      <p class="footer-meta">数据来自 Steam 2026 游玩记录 · 更新于 <span class="js-updated">2026-12-31</span> · <a href="about.html">关于本站</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

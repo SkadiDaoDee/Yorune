@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>游戏评分榜 · 年度记录</title>
+  <meta name="description" content="按个人评分为馆藏游戏排名的榜单。">
+  <meta name="theme-color" content="#f4f0e6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="ranking-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="年度记录 首页">
+        <span class="brand-seal" aria-hidden="true">藏</span>
+        <span class="brand-text"><strong>年度记录</strong><small>SKADI'S ANNUAL ARCHIVE</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="games.html" class="active" aria-current="page">游戏</a>
+        <a href="anime.html">番剧</a>
+        <a href="movies.html">电影</a>
+        <a href="books.html">书籍</a>
+        <a href="awards.html">年度颁奖</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <header class="page-head">
+      <p class="eyebrow">The Ranking</p>
+      <h1>游戏评分榜</h1>
+      <p class="page-lead">按我打出的个人评分排列。分数会随着重玩和重新评价而改变，只代表此刻的感受。</p>
+      <div class="page-head-stats">
+        <span>已评分 <strong id="rank-count">0</strong> 部</span>
+        <span>待评分 <strong id="unrated-count">43</strong> 部</span>
+        <span>评分制 <strong>10 分制</strong></span>
+      </div>
+    </header>
+
+    <section aria-label="已评分游戏排行榜">
+      <div class="ranking-list" id="ranking-list"></div>
+    </section>
+
+    <section class="unrated-section" id="unrated-section">
+      <h2>待评分</h2>
+      <p class="unrated-note">这些游戏还没有打分。点进任意一款，可以查看它的笔记。</p>
+      <div class="mini-grid" id="unrated-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">藏</span><span>年度记录</span></div>
+      <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
+      <p class="footer-meta">数据来自 Steam 2026 游玩记录 · 更新于 <span class="js-updated">2026-12-31</span> · <a href="about.html">关于本站</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

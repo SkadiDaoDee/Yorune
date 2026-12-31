@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>年度颁奖 · 年度记录</title>
+  <meta name="description" content="每年给自己喜欢的作品颁几个奖：年度游戏、年度番剧、年度电影、年度书籍。">
+  <meta name="theme-color" content="#f4f0e6">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="awards-page">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="年度记录 首页">
+        <span class="brand-seal" aria-hidden="true">藏</span>
+        <span class="brand-text"><strong>年度记录</strong><small>SKADI'S ANNUAL ARCHIVE</small></span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="index.html">首页</a>
+        <a href="games.html">游戏</a>
+        <a href="anime.html">番剧</a>
+        <a href="movies.html">电影</a>
+        <a href="books.html">书籍</a>
+        <a href="awards.html" class="active" aria-current="page">年度颁奖</a>
+        <a href="about.html">关于</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-main">
+    <header class="page-head">
+      <p class="eyebrow">Annual Awards</p>
+      <h1>年度颁奖</h1>
+      <p class="page-lead">每年给自己喜欢的作品颁几个奖。不是评委，只是把此刻的偏爱认真地记下来。</p>
+    </header>
+
+    <div class="award-list" id="award-list"></div>
+
+    <div class="award-empty" id="award-empty" hidden>
+      <h3>年度颁奖尚未公布</h3>
+      <p>在 <code>data/awards.json</code> 里写入条目，或者运行 <code>python build.py</code> 后，这里就会出现你的年度名单。</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="brand-seal small" aria-hidden="true">藏</span><span>年度记录</span></div>
+      <p>游戏、番剧、电影、书籍，以及每年想颁给自己的奖。</p>
+      <p class="footer-meta">数据来自 Steam 2026 游玩记录 · 更新于 <span class="js-updated">2026-12-31</span> · <a href="about.html">关于本站</a></p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/extra-data.js"></script>
+  <script src="assets/site.js"></script>
+  <script src="assets/awards.js"></script>
+</body>
+</html>
