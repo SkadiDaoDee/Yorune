@@ -33,7 +33,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "免费开玩",
+        "多人在线战术竞技",
+        "多人",
+        "策略",
+        "电竞"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 298285,
@@ -75,7 +81,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "第一人称射击",
+        "射击",
+        "多人",
+        "竞技",
+        "动作"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 169684,
@@ -117,7 +129,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "生存",
+        "射击",
+        "大逃杀",
+        "多人",
+        "第一人称射击"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 59545,
@@ -159,7 +177,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "挂机游戏",
+        "贸易",
+        "免费开玩",
+        "像素图形",
+        "桌面伴侣"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 25067,
@@ -201,7 +225,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "多人",
+        "免费开玩",
+        "在线合作",
+        "社交推理",
+        "2D"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 9887,
@@ -243,7 +273,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "类 Rogue",
+        "卡牌游戏",
+        "牌组构建",
+        "合作",
+        "策略"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 5477,
@@ -285,7 +321,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "视觉小说",
+        "剧情丰富",
+        "哥特",
+        "悬疑",
+        "心理恐怖"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 4136,
@@ -327,7 +369,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "动作角色扮演",
+        "武侠",
+        "武术",
+        "动作",
+        "砍杀"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 3953,
@@ -369,7 +417,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "商店管理",
+        "模拟",
+        "贸易",
+        "赛博朋克",
+        "管理"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 3891,
@@ -411,7 +465,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "选择取向",
+        "剧情丰富",
+        "互动小说",
+        "多结局",
+        "恐怖"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 3701,
@@ -453,7 +513,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "生存恐怖",
+        "恐怖",
+        "僵尸",
+        "第三人称射击",
+        "动作"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 2949,
@@ -495,7 +561,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "动作类 Rogue",
+        "类 Rogue",
+        "独立",
+        "重玩价值",
+        "低容错"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 2393,
@@ -537,7 +609,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "鸟",
+        "挂机游戏",
+        "桌面伴侣",
+        "放松",
+        "休闲"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1989,
@@ -579,7 +657,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "恐怖",
+        "生存恐怖",
+        "第一人称",
+        "单人",
+        "虚拟现实"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1887,
@@ -621,7 +705,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "卡牌战斗",
+        "迷宫探索",
+        "牌组构建",
+        "类 Rogue",
+        "策略"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1616,
@@ -663,7 +753,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "免费开玩",
+        "多人",
+        "大逃杀",
+        "第一人称射击",
+        "射击"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1479,
@@ -705,7 +801,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "像素图形",
+        "休闲",
+        "模拟",
+        "角色扮演",
+        "时间管理"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1443,
@@ -747,7 +849,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "恐怖",
+        "探索",
+        "类银河战士恶魔城",
+        "生存恐怖",
+        "2.5D"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1381,
@@ -789,7 +897,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "休闲",
+        "模拟",
+        "策略",
+        "棋盘游戏",
+        "回合战略"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1367,
@@ -831,7 +945,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "赌博",
+        "动漫",
+        "恶魔",
+        "多结局",
+        "独立"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1135,
@@ -873,7 +993,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "生活模拟",
+        "多结局",
+        "选择取向",
+        "角色扮演",
+        "动漫"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1065,
@@ -915,7 +1041,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "牌组构建式类 Rogue",
+        "卡牌游戏",
+        "类 Rogue",
+        "单人",
+        "网络梗"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 1025,
@@ -957,7 +1089,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "策略",
+        "棋盘游戏",
+        "回合制战术",
+        "3D",
+        "放松"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 893,
@@ -999,7 +1137,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "农场模拟",
+        "像素图形",
+        "多人",
+        "生活模拟",
+        "放松"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 849,
@@ -1041,7 +1185,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "选择取向",
+        "剧情丰富",
+        "多结局",
+        "电影式",
+        "单人"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 684,
@@ -1083,7 +1233,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "赛博朋克",
+        "视觉小说",
+        "像素图形",
+        "剧情丰富",
+        "女性主角"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 642,
@@ -1125,7 +1281,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "心理恐怖",
+        "视觉小说",
+        "LGBTQ+",
+        "恐怖",
+        "2D"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 524,
@@ -1167,7 +1329,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "视觉小说",
+        "悬疑",
+        "解谜",
+        "角色扮演",
+        "模拟"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 353,
@@ -1209,7 +1377,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "生存恐怖",
+        "恐怖",
+        "第一人称",
+        "单人",
+        "动作"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 254,
@@ -1251,7 +1425,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "编程",
+        "自动化",
+        "教育",
+        "挂机游戏",
+        "解谜"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 230,
@@ -1293,7 +1473,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "自选历险体验",
+        "互动小说",
+        "视觉小说",
+        "恋爱模拟",
+        "2D"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 219,
@@ -1335,7 +1521,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "2D 格斗",
+        "格斗",
+        "街机",
+        "角色自定义",
+        "多人"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 179,
@@ -1377,7 +1569,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "节奏",
+        "动漫",
+        "心理恐怖",
+        "视觉小说",
+        "可爱"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 123,
@@ -1419,7 +1617,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "恐怖",
+        "生存恐怖",
+        "第三人称射击",
+        "科幻",
+        "太空"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 67,
@@ -1461,7 +1665,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "合作",
+        "解谜",
+        "本地多人",
+        "社交聚会游戏",
+        "棋盘游戏"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 65,
@@ -1503,7 +1713,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "策略",
+        "休闲",
+        "模拟",
+        "生活模拟",
+        "多人在线战术竞技"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 46,
@@ -1545,7 +1761,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "心理恐怖",
+        "恐怖",
+        "剧情丰富",
+        "生存恐怖",
+        "氛围"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 45,
@@ -1587,7 +1809,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "开放世界生存制作",
+        "生存",
+        "在线合作",
+        "开放世界",
+        "多人"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 41,
@@ -1629,7 +1857,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "节奏",
+        "音乐",
+        "视觉小说",
+        "动漫",
+        "女性主角"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 34,
@@ -1671,7 +1905,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "抢先体验",
+        "制作",
+        "2D",
+        "冒险",
+        "角色扮演"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 33,
@@ -1713,7 +1953,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "电竞",
+        "管理",
+        "模拟",
+        "策略",
+        "团队导向"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 26,
@@ -1755,7 +2001,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "抢先体验",
+        "经济",
+        "模拟",
+        "动漫",
+        "生活模拟"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 13,
@@ -1797,7 +2049,13 @@ window.GAME_DATA = {
         "music": null,
         "immersion": null
       },
-      "tags": [],
+      "tags": [
+        "策略",
+        "塔防",
+        "疫病爆发模拟",
+        "僵尸",
+        "玩家对战环境"
+      ],
       "summary": "",
       "review": "",
       "playtime_minutes": 10,

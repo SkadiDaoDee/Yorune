@@ -17,6 +17,7 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  function tagClass(t) { return window.skadiTagClass ? ' ' + window.skadiTagClass(t) : ''; }
   function fmtPlaytime(min) {
     min = Number(min) || 0;
     if (min <= 0) return '0 分钟';
@@ -88,11 +89,15 @@
     recentEl.innerHTML = recent.map(function (g) {
       var initial = escapeHtml(String(g.title || '?').trim().slice(0, 1));
       var meta = hasRating(g) ? '总评 ' + fmtRating(g.rating) : '待评分';
+      var miniTags = (g.tags || []).slice(0, 3).map(function (t) {
+        return '<span class="tag' + tagClass(t) + '">' + escapeHtml(t) + '</span>';
+      }).join('');
       return '<a class="mini-card" href="games/view.html?slug=' + encodeURIComponent(g.slug) + '">' +
         '<span class="mini-thumb"><span class="cover-fallback" aria-hidden="true">' + initial + '</span>' +
         '<img src="' + escapeHtml(g.cover || '') + '" alt="" loading="lazy" onerror="this.style.display=\'none\'"></span>' +
         '<span class="mini-main"><span class="mini-title">' + escapeHtml(g.title) + '</span>' +
-        '<span class="mini-meta">' + escapeHtml(meta) + '</span></span>' +
+        '<span class="mini-meta">' + escapeHtml(meta) + '</span>' +
+        (miniTags ? '<span class="mini-tags">' + miniTags + '</span>' : '') + '</span>' +
       '</a>';
     }).join('');
   }

@@ -19,6 +19,7 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  function tagClass(t) { return window.skadiTagClass ? ' ' + window.skadiTagClass(t) : ''; }
   function hasRating(g) { return g && typeof g.rating === 'number' && !isNaN(g.rating) && g.rating > 0; }
   function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 10) / 10).toString() : '—'; }
   function cmpTitle(a, b) { return String(a.title || '').localeCompare(String(b.title || ''), 'zh-Hans-CN'); }
@@ -33,7 +34,7 @@
 
   function cardHtml(g) {
     var rated = hasRating(g);
-    var tags = (g.tags || []).slice(0, 4);
+    var tags = (g.tags || []).slice(0, 5);
     var initial = escapeHtml(String(g.title || '?').trim().slice(0, 1));
     var metaBits = [];
     if (g.year) metaBits.push(String(g.year));
@@ -49,7 +50,7 @@
         '<div class="card-body">' +
           '<h3 class="card-title">' + escapeHtml(g.title) + '</h3>' +
           (g.alt_title ? '<p class="card-alt">' + escapeHtml(g.alt_title) + '</p>' : '') +
-          (tags.length ? '<div class="card-tags">' + tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' : '') +
+          (tags.length ? '<div class="card-tags">' + tags.map(function (t) { return '<span class="tag' + tagClass(t) + '">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' : '') +
           (g.summary && String(g.summary).trim() ? '<p class="card-summary">' + escapeHtml(String(g.summary).trim()) + '</p>' : '') +
           (metaBits.length ? '<div class="card-meta"><span>' + escapeHtml(metaBits.join(' · ')) + '</span><span>' + conf.name + '</span></div>' : '') +
         '</div>' +

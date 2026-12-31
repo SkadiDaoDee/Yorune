@@ -15,6 +15,15 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  function tagClass(t) { return window.skadiTagClass ? ' ' + window.skadiTagClass(t) : ''; }
+  function scoreTierClass(r) {
+    if (r >= 9.5) return 'tier-s';
+    if (r >= 8.5) return 'tier-a';
+    if (r >= 7.5) return 'tier-b';
+    if (r >= 6.5) return 'tier-c';
+    if (r >= 5) return 'tier-d';
+    return 'tier-e';
+  }
   function hasRating(g) { return g && typeof g.rating === 'number' && !isNaN(g.rating) && g.rating > 0; }
   function fmtRating(r) {
     var n = Number(r);
@@ -178,7 +187,7 @@
       var scoreResult = SCORE_MODEL ? SCORE_MODEL.compute(g.scorecard) : null;
       var total = (scoreResult && scoreResult.complete) ? scoreResult.total : g.rating;
       var rated = typeof total === 'number' && isFinite(total) && total > 0;
-      var tags = (g.tags || []).slice(0, 4);
+      var tags = (g.tags || []).slice(0, 5);
       var initial = escapeHtml(String(g.title || '?').trim().slice(0, 1));
       var scoreboard = scoreResult ? '<div class="card-scoreboard" aria-label="详细评分">' + scoreResult.dims.map(function (d) {
         var missing = d.score === null;
@@ -195,12 +204,12 @@
             '<span class="cover-fallback" aria-hidden="true">' + initial + '</span>' +
             '<img src="' + escapeHtml(g.cover || '') + '" alt="' + escapeHtml(g.title) + ' 封面" loading="lazy" onerror="this.style.display=\'none\'">' +
             (g.favorite ? '<span class="fav-badge" aria-label="收藏">★</span>' : '') +
-            '<span class="score-badge' + (rated ? '' : ' is-unrated') + '">' + (rated ? fmtRating(total) : '待评') + '</span>' +
+            '<span class="score-badge' + (rated ? ' ' + scoreTierClass(total) : ' is-unrated') + '">' + (rated ? fmtRating(total) : '待评') + '</span>' +
           '</div>' +
           '<div class="card-body">' +
             '<h3 class="card-title">' + escapeHtml(g.title) + '</h3>' +
             (g.alt_title ? '<p class="card-alt">' + escapeHtml(g.alt_title) + '</p>' : '') +
-            (tags.length ? '<div class="card-tags">' + tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' : '') +
+            (tags.length ? '<div class="card-tags">' + tags.map(function (t) { return '<span class="tag' + tagClass(t) + '">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' : '') +
             (g.summary && g.summary.trim() ? '<p class="card-summary">' + escapeHtml(g.summary.trim()) + '</p>' : '') +
             scoreboard +
           '</div>' +
@@ -325,7 +334,7 @@
           '<div class="rank-main">' +
             '<div class="rank-title-row"><h3 class="rank-title"><a href="games/view.html?slug=' + encodeURIComponent(g.slug) + '">' + escapeHtml(g.title) + '</a></h3>' +
             (g.alt_title ? '<span class="rank-alt">' + escapeHtml(g.alt_title) + '</span>' : '') + '</div>' +
-            ((g.tags || []).length ? '<div class="rank-tags">' + g.tags.map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' : '') +
+            ((g.tags || []).length ? '<div class="rank-tags">' + g.tags.map(function (t) { return '<span class="tag' + tagClass(t) + '">' + escapeHtml(t) + '</span>'; }).join('') + '</div>' : '') +
             (g.summary && g.summary.trim() ? '<p class="rank-summary">' + escapeHtml(g.summary.trim()) + '</p>' : '<p class="rank-summary is-empty">还没有写下评语。</p>') +
           '</div>' +
           '<div class="rank-score">' +

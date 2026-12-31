@@ -12,6 +12,7 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  function tagClass(t) { return window.skadiTagClass ? ' ' + window.skadiTagClass(t) : ''; }
   function hasRating(g) { return g && typeof g.rating === 'number' && !isNaN(g.rating) && g.rating > 0; }
   function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 100) / 100).toFixed(2) : '—'; }
   function fmtPlaytime(min) {
@@ -171,7 +172,7 @@
 
     var tagsEl = $('#detail-tags');
     if (tagsEl) {
-      tagsEl.innerHTML = (game.tags || []).map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('');
+      tagsEl.innerHTML = (game.tags || []).map(function (t) { return '<span class="tag' + tagClass(t) + '">' + escapeHtml(t) + '</span>'; }).join('');
     }
 
     var scoreEl = $('#detail-score');

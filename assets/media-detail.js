@@ -32,6 +32,7 @@
       .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
+  function tagClass(t) { return window.skadiTagClass ? ' ' + window.skadiTagClass(t) : ''; }
   function hasRating(g) { return typeof g.rating === 'number' && !isNaN(g.rating) && g.rating > 0; }
   function fmtRating(r) { var n = Number(r); return isFinite(n) ? (Math.round(n * 100) / 100).toFixed(2) : '—'; }
   function ratingLabel(r) {
@@ -114,7 +115,7 @@
   var eyebrow = $('#detail-eyebrow');
   if (eyebrow) eyebrow.textContent = conf.eyebrow + (item.year ? ' · ' + item.year : '') + (item.favorite ? ' · ★ 收藏' : '');
   var tagsEl = $('#detail-tags');
-  if (tagsEl) tagsEl.innerHTML = (item.tags || []).map(function (t) { return '<span class="tag">' + escapeHtml(t) + '</span>'; }).join('');
+  if (tagsEl) tagsEl.innerHTML = (item.tags || []).map(function (t) { return '<span class="tag' + tagClass(t) + '">' + escapeHtml(t) + '</span>'; }).join('');
 
   var rated = hasRating(item);
   var facts = [];

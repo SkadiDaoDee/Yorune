@@ -26,6 +26,19 @@
     return String(href || '').split('#')[0].split('?')[0].split('/').pop();
   }
 
+  // Deterministic colour class for every tag label. Different tags generally
+  // land on different palette slots; new tags added in the editor colour automatically.
+  var TAG_COLOR_COUNT = 16;
+  function tagColorClass(name) {
+    var s = String(name || '');
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'tag-c' + ((h >>> 0) % TAG_COLOR_COUNT);
+  }
+
   function apply(override) {
     var sec = resolve(override);
     window.SITE_SECTIONS = sec;
@@ -47,5 +60,6 @@
   }
 
   window.applySiteSections = apply;
+  window.skadiTagClass = tagColorClass;
   apply();
 })();
